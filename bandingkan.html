@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Perbandingan kondisi cuaca terkini antar kota menggunakan Open-Meteo REST API">
+  <title>Bandingkan Kota - Portal Informasi Cuaca</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand-group">
+      <div class="brand-logo">CUACA</div>
+      <div>
+        <div class="brand-title">Portal Informasi Cuaca REST Client</div>
+        <div class="brand-subtitle">Cepat, Tepat, Akurat, dan Mudah Dipahami • Sumber: Open-Meteo API</div>
+      </div>
+    </div>
+    <nav aria-label="Navigasi Utama">
+      <a href="index.html">Beranda</a>
+      <a href="prakiraan.html">Prakiraan 7 Hari</a>
+      <a href="bandingkan.html" class="active" aria-current="page">Bandingkan Kota</a>
+      <a href="about.html">Tentang</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="judul-bandingkan">
+      <span class="api-badge">Sumber API: Open-Meteo (Multi-City)</span>
+      <h1 id="judul-bandingkan">Perbandingan Cuaca Antar Kota</h1>
+      <p class="muted">Bandingkan kondisi cuaca saat ini di beberapa kota sekaligus.</p>
+
+      <form id="form-tambah-kota" class="search-form" autocomplete="off">
+        <input
+          type="text"
+          id="input-tambah-kota"
+          name="kota"
+          aria-label="Nama kota yang ingin ditambahkan"
+          placeholder="Tambah kota lain (contoh: Balikpapan)"
+          required
+        >
+        <button type="submit">Tambah Kota</button>
+        <button type="button" id="btn-reset-kota" class="btn-secondary">Reset Kota</button>
+      </form>
+
+      <div id="pesan-bandingkan" role="status" aria-live="polite"></div>
+      <div id="konten-bandingkan" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/bandingkan.js"></script>
+</body>
+</html>
