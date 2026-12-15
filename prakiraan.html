@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prakiraan cuaca 7 hari ke depan menggunakan Open-Meteo REST API">
+  <title>Prakiraan 7 Hari - Portal Informasi Cuaca</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="brand-group">
+      <div class="brand-logo">CUACA</div>
+      <div>
+        <div class="brand-title">Portal Informasi Cuaca REST Client</div>
+        <div class="brand-subtitle">Cepat, Tepat, Akurat, dan Mudah Dipahami • Sumber: Open-Meteo API</div>
+      </div>
+    </div>
+    <nav aria-label="Navigasi Utama">
+      <a href="index.html">Beranda</a>
+      <a href="prakiraan.html" class="active" aria-current="page">Prakiraan 7 Hari</a>
+      <a href="bandingkan.html">Bandingkan Kota</a>
+      <a href="about.html">Tentang</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="judul-prakiraan">
+      <span class="api-badge">Sumber API: Open-Meteo (Daily Forecast)</span>
+      <h1 id="judul-prakiraan">Prakiraan Cuaca 7 Hari</h1>
+      <p class="muted">Menampilkan suhu maksimum, minimum, angin maksimum, dan peluang hujan harian.</p>
+
+      <form id="form-prakiraan" class="search-form" autocomplete="off">
+        <input
+          type="text"
+          id="input-kota-prakiraan"
+          name="kota"
+          aria-label="Nama kota"
+          placeholder="Contoh: Bandung, Semarang, Makassar"
+          required
+        >
+        <button type="submit">Lihat Prakiraan</button>
+      </form>
+
+      <div id="pesan-prakiraan" role="status" aria-live="polite"></div>
+      <div id="konten-prakiraan" class="cards-grid"></div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/prakiraan.js"></script>
+</body>
+</html>
