@@ -6,6 +6,25 @@ import { execFileSync } from "node:child_process";
 
 const ROOT_DIR = path.resolve(import.meta.dirname, "..");
 
+async function fetchDenganRetry(url, percobaan = 2) {
+  let errorTerakhir;
+  for (let i = 0; i <= percobaan; i++) {
+    try {
+      const res = await fetch(url);
+      if (res.status === 429 || res.status >= 500) {
+        errorTerakhir = new Error(`HTTP ${res.status} dari ${url}`);
+        await new Promise((r) => setTimeout(r, 500 * (i + 1)));
+        continue;
+      }
+      return res;
+    } catch (err) {
+      errorTerakhir = err;
+      await new Promise((r) => setTimeout(r, 500 * (i + 1)));
+    }
+  }
+  throw errorTerakhir;
+}
+
 test("TC-01: File utama proyek tersedia di repository", () => {
   const wajibAda = [
     "index.html",
@@ -58,16 +77,17 @@ test("TC-05: Endpoint Open-Meteo mengembalikan status HTTP 200", async () => {
   const geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=Kediri&count=1&language=id&format=json";
   const forecastUrl = "https://api.open-meteo.com/v1/forecast?latitude=-7.8166&longitude=112.0113&current=temperature_2m&timezone=auto";
 
-  const geoRes = await fetch(geoUrl);
-  const forecastRes = await fetch(forecastUrl);
+  const geoRes = await fetchDenganRetry(geoUrl);
+  const forecastRes = await fetchDenganRetry(forecastUrl);
 
-  assert.equal(geoRes.status, 200, "Geocoding API harus mengembalikan status 200");
-  assert.equal(forecastRes.status, 200, "Forecast API harus mengembalikan status 200");
+  assert.equal(geoRes.status, 200, `Geocoding API harus mengembalikan status 200 (dapat ${geoRes.status})`);
+  assert.equal(forecastRes.status, 200, `Forecast API harus mengembalikan status 200 (dapat ${forecastRes.status})`);
 });
 
 test("TC-06: Respons JSON Open-Meteo memiliki struktur data lokasi dan cuaca yang valid", async () => {
   const geoUrl = "https://geocoding-api.open-meteo.com/v1/search?name=Kediri&count=1&language=id&format=json";
-  const geoRes = await fetch(geoUrl);
+  const geoRes = await fetchDenganRetry(geoUrl);
+  assert.equal(geoRes.status, 200, `Geocoding API harus mengembalikan status 200 (dapat ${geoRes.status})`);
   const geoData = await geoRes.json();
 
   assert.ok(Array.isArray(geoData.results) && geoData.results.length > 0, "results pada geocoding harus berupa array berisi data");
@@ -76,12 +96,13 @@ test("TC-06: Respons JSON Open-Meteo memiliki struktur data lokasi dan cuaca yan
   assert.equal(typeof lokasi.longitude, "number");
 
   const forecastUrl = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lokasi.latitude)}&longitude=${encodeURIComponent(lokasi.longitude)}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto`;
-  const forecastRes = await fetch(forecastUrl);
+  const forecastRes = await fetchDenganRetry(forecastUrl);
+  assert.equal(forecastRes.status, 200, `Forecast API harus mengembalikan status 200 (dapat ${forecastRes.status})`);
   const forecastData = await forecastRes.json();
 
-  assert.equal(typeof forecastData.current, "object");
-  assert.notEqual(forecastData.current, null);
+  assert.ok(forecastData && typeof forecastData === "object", "forecastData harus berupa objek");
+  assert.ok(forecastData.current && typeof forecastData.current === "object", "forecastData.current harus berupa objek");
   assert.equal(typeof forecastData.current.temperature_2m, "number");
-  assert.equal(typeof forecastData.daily, "object");
+  assert.ok(forecastData.daily && typeof forecastData.daily === "object", "forecastData.daily harus berupa objek");
   assert.ok(Array.isArray(forecastData.daily.time) && forecastData.daily.time.length > 0);
 });
