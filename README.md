@@ -43,3 +43,64 @@ Kegunaan: Menampilkan lapisan radar cuaca interaktif berdasarkan koordinat lokas
 - Public API: Open-Meteo (Geocoding & Forecast) dan Windy Embed
 - Version Control & Kolaborasi: Git, GitHub (Branch & Pull Request workflow)
 - Pengujian & CI/CD (dalam pengembangan): Node.js Test Runner & GitHub Actions
+
+
+📁 Struktur Proyek
+
+project-besar-web-cuaca/
+├── css/
+│   └── style.css          # Stylesheet global dan komponen UI
+├── js/
+│   ├── api.js             # Integrasi Open-Meteo API & helper kode WMO / arah angin
+│   ├── beranda.js         # Logika halaman Beranda & embed radar Windy
+│   ├── prakiraan.js       # Logika halaman Prakiraan Cuaca 7 Hari
+│   └── bandingkan.js      # Logika halaman Perbandingan Cuaca Antar Kota
+├── tests/
+│   └── .gitkeep           # Direktori untuk skrip pengujian otomatis
+├── index.html             # Halaman utama (Cuaca saat ini & radar)
+├── prakiraan.html         # Halaman prakiraan cuaca 7 hari
+├── bandingkan.html        # Halaman perbandingan cuaca antar kota
+├── about.html             # Halaman tentang aplikasi, API, dan tim
+└── .gitignore             # Daftar file/folder yang diabaikan Git
+
+
+🚀 Cara Menjalankan Secara Lokal
+
+Karena aplikasi ini berjalan sepenuhnya di sisi klien (static web), Anda tidak memerlukan instalasi dependensi atau konfigurasi API key:
+
+Clone repositori ini:
+
+git clone https://github.com/febrypradana/tugas-besar-aplikasi-restclient-cuaca.git
+cd tugas-besar-aplikasi-restclient-cuaca
+
+
+Jalankan di browser:
+
+Cara cepat: Buka file index.html langsung di browser pilihan Anda.
+
+Menggunakan server lokal (disarankan): Gunakan ekstensi Live Server di VS Code, atau jalankan perintah berikut di terminal:
+
+# Menggunakan Python 3
+python3 -m http.server 8080
+
+
+Lalu buka http://localhost:8080 pada browser.
+
+
+👥 Tim Pengembang (Kelompok 4 — Kelas 3C)
+
+Nandana Febry Pradana (2413030117) — Maintainer (Ketua Tim)
+Tanggung Jawab: Pengelolaan repositori GitHub, setup CI/CD GitHub Actions, review & merge Pull Request, serta pengembangan halaman Beranda.
+File Terkait: index.html, js/api.js, js/beranda.js
+
+Firda Dwi Agustina (2413030087) — Developer 1
+Tanggung Jawab: Pengembangan fitur Prakiraan Cuaca 7 Hari serta pembuatan test case pengujian API.
+File Terkait: prakiraan.html, js/prakiraan.js
+
+Yessinta Dwi Rahayu (2413030074) — Developer 2
+Tanggung Jawab: Pengembangan fitur Perbandingan Cuaca Antar Kota serta pembuatan test case pengujian file/sintaks.
+File Terkait: bandingkan.html, js/bandingkan.js
+
+Nanda Firstyanto Putra (2413030046) — Developer 3
+Tanggung Jawab: Perancangan antarmuka global, pengembangan halaman Tentang Aplikasi, serta penyusunan dokumentasi & laporan praktikum.
+File Terkait: css/style.css, about.html, README.md
